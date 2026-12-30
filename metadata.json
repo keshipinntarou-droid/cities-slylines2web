@@ -1,0 +1,6 @@
+{
+  "name": "Cities: Skylines II Web",
+  "description": "Three.js / WebGL city-builder simulation featuring realistic terrain, dynamic water, road geometry network, 8m zoning grid, procedural PBR buildings, and terraforming.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
