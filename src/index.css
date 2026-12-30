@@ -1,16 +1,71 @@
 @import "tailwindcss";
 
-html,
-body,
-#root {
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  padding: 0;
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100vw;
+    height: 100vh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #0e1319;
+    color: #e6edf3;
+    user-select: none;
+    -webkit-user-select: none;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif;
+  }
+}
+
+/* 3ゾーンHUD ＆ 背景全面3Dキャンバスのレイアウト保証クラス（Tailwindのロード順・サブパス環境に依存しない安全設計） */
+.cs2-app-root {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
   overflow: hidden;
   background-color: #0e1319;
-  color: #e6edf3;
-  user-select: none;
+}
+
+.cs2-canvas-layer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.cs2-canvas-layer > canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.cs2-vignette-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.cs2-error-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(14, 19, 25, 0.95);
 }
 
 .cs2-panel {
@@ -22,4 +77,118 @@ body,
 .gpu-blur {
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+}
+
+.cs2-hud-restore {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 25;
+}
+
+.cs2-topbar {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  z-index: 20;
+  min-height: 44px;
+  max-width: calc(100vw - 24px);
+}
+
+.cs2-left-rail {
+  position: fixed;
+  top: 66px;
+  left: 12px;
+  z-index: 20;
+  width: 324px;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100vh - 188px);
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.cs2-right-rail {
+  position: fixed;
+  top: 66px;
+  right: 12px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  max-width: calc(100vw - 24px);
+}
+
+.cs2-right-drawer {
+  width: 304px;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100vh - 240px);
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.cs2-infoview-drawer {
+  position: fixed;
+  top: 66px;
+  left: 348px;
+  z-index: 40;
+  width: 348px;
+  max-width: calc(100vw - 360px);
+  max-height: calc(100vh - 196px);
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.cs2-status-toast {
+  position: fixed;
+  bottom: 122px;
+  left: 0;
+  right: 0;
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+  z-index: 30;
+  max-width: min(68vw, 760px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cs2-bottom-bar {
+  position: fixed;
+  bottom: 12px;
+  left: 0;
+  right: 0;
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+  z-index: 20;
+  max-width: calc(100vw - 24px);
+}
+
+.cs2-selected-panel {
+  position: fixed;
+  bottom: 122px;
+  right: 12px;
+  z-index: 25;
+  width: 290px;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100vh - 260px);
+  overflow-y: auto;
+}
+
+@media (max-width: 900px) {
+  .cs2-infoview-drawer {
+    left: 12px;
+    width: min(348px, calc(100vw - 24px));
+    max-width: calc(100vw - 24px);
+  }
+  .cs2-left-rail {
+    width: min(300px, calc(100vw - 24px));
+    max-height: calc(100vh - 220px);
+  }
+  .cs2-right-drawer {
+    width: min(280px, calc(100vw - 24px));
+  }
 }
