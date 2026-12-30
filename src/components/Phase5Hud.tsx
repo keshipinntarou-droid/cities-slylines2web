@@ -82,7 +82,7 @@ export const InfoviewDrawer: React.FC<{
   return (
     <div
       data-testid="infoview-drawer"
-      className={`cs2-panel ${blurClass} fixed top-16 left-[346px] z-30 w-[348px] max-h-[calc(100vh-195px)] overflow-y-auto rounded-xl p-3 text-xs text-slate-100 flex flex-col gap-2.5`}
+      className={`cs2-panel cs2-infoview-drawer ${blurClass} fixed top-[66px] left-[348px] z-40 w-[348px] max-h-[calc(100vh-196px)] overflow-y-auto rounded-xl p-3 text-xs text-slate-100 flex flex-col gap-2.5`}
     >
       <div className="flex items-center justify-between border-b border-white/12 pb-2">
         <div>
@@ -229,7 +229,7 @@ export const RightSocialPanel: React.FC<{
   const [tab, setTab] = useState<'chirper' | 'notif' | 'journal' | 'citizens'>('chirper');
 
   return (
-    <aside className="fixed top-16 right-3 z-20 flex flex-col items-end gap-2">
+    <aside className="cs2-right-rail fixed top-[66px] right-3 z-20 flex flex-col items-end gap-2">
       <div className={`cs2-panel ${blurClass} rounded-xl p-1 flex items-center gap-1 text-[11px]`}>
         {(
           [
@@ -268,7 +268,7 @@ export const RightSocialPanel: React.FC<{
       {open && (
         <div
           data-testid="right-social-drawer"
-          className={`cs2-panel ${blurClass} w-[304px] max-h-[calc(100vh-225px)] overflow-y-auto rounded-xl p-3 text-xs text-slate-100 flex flex-col gap-2`}
+          className={`cs2-panel cs2-right-drawer ${blurClass} w-[304px] max-h-[calc(100vh-240px)] overflow-y-auto rounded-xl p-3 text-xs text-slate-100 flex flex-col gap-2`}
         >
           {tab === 'chirper' && (
             <>
@@ -434,7 +434,7 @@ export const SelectedEntityPanel: React.FC<{
   return (
     <div
       data-testid="selected-entity-panel"
-      className={`cs2-panel ${blurClass} fixed bottom-24 right-3 z-20 w-[290px] rounded-xl p-3 text-xs text-slate-100 flex flex-col gap-2`}
+      className={`cs2-panel cs2-selected-panel ${blurClass} fixed bottom-[122px] right-3 z-25 w-[290px] max-h-[calc(100vh-260px)] overflow-y-auto rounded-xl p-3 text-xs text-slate-100 flex flex-col gap-2`}
     >
       <div className="flex items-center justify-between border-b border-white/10 pb-1.5">
         <span className="font-semibold text-sky-300">
