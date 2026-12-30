@@ -591,7 +591,7 @@ export default function App() {
 
   return (
     <div
-      className="relative w-full h-full overflow-hidden"
+      className="cs2-app-root fixed inset-0 w-screen h-screen overflow-hidden"
       data-city-roads={snapshot.segmentCount}
       data-first-road-built={snapshot.firstRoadBuilt ? 'true' : 'false'}
       data-contours={showContours ? 'on' : 'off'}
@@ -620,10 +620,10 @@ export default function App() {
       data-temp-c={snapshot.weather.temperatureC}
       data-landmarks={snapshot.landmarks.length}
     >
-      {/* 1. 隔離された3D WebGLキャンバスコンテナ（Photo Modeフィルター適用） */}
+      {/* 1. 隔離された3D WebGLキャンバスコンテナ（背景全面 fixed inset-0 z-0 ＋ Photo Modeフィルター適用） */}
       <div
         ref={mountRef}
-        className="absolute inset-0 w-full h-full"
+        className="cs2-canvas-layer fixed inset-0 z-0 w-full h-full"
         data-testid="city-canvas-mount"
         style={
           photoMode.enabled
@@ -637,7 +637,7 @@ export default function App() {
       {/* Photo Mode 周辺減光ビネット */}
       {photoMode.enabled && photoMode.vignette > 0 && (
         <div
-          className="pointer-events-none fixed inset-0 z-10"
+          className="cs2-vignette-layer pointer-events-none fixed inset-0 z-[5]"
           style={{
             background: `radial-gradient(circle, rgba(0,0,0,0) 48%, rgba(0,0,0,${photoMode.vignette}) 100%)`,
           }}
@@ -647,7 +647,7 @@ export default function App() {
       {/* WebGL エラー / コンテキスト喪失フォールバック */}
       {(bootError || contextLost) && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0e1319]/95 p-6"
+          className="cs2-error-overlay fixed inset-0 z-50 flex items-center justify-center bg-[#0e1319]/95 p-6"
           role="alert"
         >
           <div className="cs2-panel max-w-md rounded-xl p-6 text-slate-100">
@@ -674,7 +674,7 @@ export default function App() {
         <button
           type="button"
           onClick={() => setHudHidden(false)}
-          className={`cs2-panel ${blurClass} fixed top-3 right-3 z-20 px-3 py-1.5 rounded-lg text-xs text-slate-100 flex items-center gap-1.5 cursor-pointer`}
+          className={`cs2-panel cs2-hud-restore ${blurClass} fixed top-3 right-3 z-25 px-3 py-1.5 rounded-lg text-xs text-slate-100 flex items-center gap-1.5 cursor-pointer`}
         >
           <Eye className="w-3.5 h-3.5" />
           <span>HUD表示 (H)</span>
@@ -685,7 +685,7 @@ export default function App() {
         <>
           {/* 2. トップバー（情報ビュー・資金・月次収支・人口・6本RCI需要バー・マイルストーン進捗・日付/速度・環境） */}
           <header
-            className={`cs2-panel ${blurClass} fixed top-3 left-3 right-3 z-20 rounded-xl px-3 py-1.5 flex items-center justify-between gap-2.5 text-xs`}
+            className={`cs2-panel cs2-topbar ${blurClass} fixed top-3 left-3 right-3 z-20 rounded-xl px-3 py-1.5 flex items-center justify-between gap-2.5 text-xs`}
           >
             <div className="flex items-center gap-2.5 shrink-0">
               {/* 左上インフォビューボタン */}
@@ -908,7 +908,7 @@ export default function App() {
 
           {/* 3. 左カラム：機能モード切替レール (Phase 1〜5 全15モード) */}
           <aside
-            className={`cs2-panel ${blurClass} fixed top-16 left-3 z-20 w-[324px] max-h-[calc(100vh-165px)] overflow-y-auto rounded-xl p-3 flex flex-col gap-3 text-xs`}
+            className={`cs2-panel cs2-left-rail ${blurClass} fixed top-[66px] left-3 z-20 w-[324px] max-h-[calc(100vh-188px)] overflow-y-auto rounded-xl p-3 flex flex-col gap-3 text-xs`}
           >
             {/* ツールカテゴリ切替レール (Phase 1〜5 統合15モード) */}
             <div className="grid grid-cols-5 gap-1 bg-black/35 p-1 rounded-lg border border-white/10">
@@ -1410,7 +1410,7 @@ export default function App() {
           {/* 4. リアルタイム建設ステータス / スナップ計測オーバーレイ */}
           {(snapshot.statusMessage || snapshot.hoverLengthMeters > 0 || snapshot.activeSnaps.length > 0) && (
             <div
-              className={`cs2-panel ${blurClass} fixed bottom-[122px] left-1/2 -translate-x-1/2 z-30 rounded-lg px-3.5 py-1.5 text-xs flex items-center gap-3 whitespace-nowrap max-w-[68vw] overflow-hidden text-ellipsis`}
+              className={`cs2-panel cs2-status-toast ${blurClass} fixed bottom-[122px] inset-x-0 w-fit mx-auto z-30 rounded-lg px-3.5 py-1.5 text-xs flex items-center gap-3 whitespace-nowrap max-w-[68vw] overflow-hidden text-ellipsis`}
             >
               {snapshot.hoverLengthMeters > 0 && (
                 <span className="tabular-nums text-sky-300 font-medium">
@@ -1432,7 +1432,7 @@ export default function App() {
 
           {/* 5. ボトムバー（描画6モード・ラウンドアバウト・ブルドーザー・スナップ6種＋全切替＋等高線） */}
           <footer
-            className={`cs2-panel ${blurClass} fixed bottom-3 left-1/2 -translate-x-1/2 z-20 rounded-xl px-3 py-2 flex flex-col gap-1.5 max-w-[96vw] text-xs`}
+            className={`cs2-panel cs2-bottom-bar ${blurClass} fixed bottom-3 inset-x-0 w-fit mx-auto z-20 rounded-xl px-3 py-2 flex flex-col gap-1.5 max-w-[calc(100vw-24px)] text-xs`}
           >
             {/* 上段：6描画モード＋ラウンドアバウト＋ブルドーザー */}
             <div className="flex items-center justify-center gap-1.5 flex-wrap">
